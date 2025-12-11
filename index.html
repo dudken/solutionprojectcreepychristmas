@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Console</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background-color: #0a0a0a;
+            color: #00ff00;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        body.success {
+            background-color: #00aa00;
+            color: #000;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            max-width: 600px;
+        }
+
+        .container.hidden {
+            display: none;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-family: 'Courier New', monospace;
+            background-color: #1a1a1a;
+            color: #00ff00;
+            border: 2px solid #00ff00;
+            border-radius: 4px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+            border-color: #00ff00;
+        }
+
+        input::placeholder {
+            color: #00aa00;
+        }
+
+        .success-message {
+            font-size: 36px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .success-message.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="debugContainer">
+        <h1>INPUT DEBUG CODE:</h1>
+        <div class="input-group">
+            <input 
+                type="text" 
+                id="debugInput" 
+                placeholder="Enter code here..."
+                autocomplete="off"
+            />
+        </div>
+    </div>
+
+    <div class="success-message hidden" id="successMessage">
+        MACHINE RESTORED TO NORMAL OPERATION.
+    </div>
+
+    <script>
+        const debugInput = document.getElementById('debugInput');
+        const debugContainer = document.getElementById('debugContainer');
+        const successMessage = document.getElementById('successMessage');
+        const body = document.body;
+
+        const correctAnswers = ['263636508940', '263,636,508,940'];
+
+        debugInput.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                checkAnswer();
+            }
+        });
+
+        debugInput.addEventListener('input', function() {
+            // Check on input for real-time validation (optional)
+            if (correctAnswers.includes(this.value)) {
+                checkAnswer();
+            }
+        });
+
+        function checkAnswer() {
+            const inputValue = debugInput.value.trim();
+            
+            if (correctAnswers.includes(inputValue)) {
+                // Success!
+                debugContainer.classList.add('hidden');
+                successMessage.classList.remove('hidden');
+                body.classList.add('success');
+            }
+        }
+
+        // Focus on input by default
+        debugInput.focus();
+    </script>
+</body>
+</html>
